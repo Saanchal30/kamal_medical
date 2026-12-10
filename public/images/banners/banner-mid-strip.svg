@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none">
+  <ellipse cx="160" cy="176" rx="110" ry="10" fill="#BBD9EB" fill-opacity="0.6"/>
+  <rect x="52" y="42" width="80" height="122" rx="12" fill="#FFFFFF" stroke="#B7D4E6" stroke-width="2"/>
+  <rect x="66" y="24" width="52" height="18" rx="4" fill="#173B56"/>
+  <rect x="52" y="72" width="80" height="58" fill="#E8F6FC"/>
+  <circle cx="92" cy="101" r="14" fill="#36B879"/>
+  <path d="M89 94H95V98H99V104H95V108H89V104H85V98H89V94Z" fill="#FFFFFF"/>
+  <!-- Rx box -->
+  <rect x="150" y="56" width="118" height="108" rx="10" fill="#FFFFFF" stroke="#B7D4E6" stroke-width="2"/>
+  <rect x="150" y="56" width="118" height="32" rx="10" fill="#173B56"/>
+  <rect x="150" y="78" width="118" height="10" fill="#173B56"/>
+  <text x="209" y="76" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">PHARMACY HELP</text>
+  <rect x="168" y="106" width="82" height="10" rx="3" fill="#159ED1" fill-opacity="0.28"/>
+  <rect x="168" y="126" width="60" height="8" rx="3" fill="#173B56" fill-opacity="0.16"/>
+</svg>

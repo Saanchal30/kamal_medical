@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-medical-blue: #159ED1;
+  --color-deep-navy: #173B56;
+  --color-pharmacy-green: #36B879;
+  --color-light-bg: #F4F8FA;
+  --color-dark-slate: #263746;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #263746;
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    color: #173B56;
+  }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+  <rect width="320" height="320" fill="#F4F8FA"/>
+  <ellipse cx="160" cy="274" rx="60" ry="10" fill="#D9E6EE"/>
+  <!-- Cream tube inverted -->
+  <path d="M112 52H208L192 232H128L112 52Z" fill="#FFFFFF" stroke="#C7DAE7" stroke-width="2.5"/>
+  <rect x="112" y="52" width="96" height="16" fill="#159ED1"/>
+  <rect x="136" y="232" width="48" height="32" rx="4" fill="#173B56"/>
+  <rect x="128" y="100" width="64" height="58" rx="6" fill="#E9F5FB"/>
+  <text x="160" y="126" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#173B56">DERMA</text>
+  <text x="160" y="142" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="600" fill="#36B879">CREAM / GEL</text>
+</svg>

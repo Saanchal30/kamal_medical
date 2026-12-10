@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+  <rect width="320" height="320" fill="#F4F8FA"/>
+  <ellipse cx="160" cy="276" rx="68" ry="11" fill="#D9E6EE"/>
+  <!-- Pump nozzle -->
+  <path d="M154 50H188C194 50 198 54 198 60H154V50Z" fill="#173B56"/>
+  <rect x="148" y="60" width="24" height="24" fill="#2A587B"/>
+  <rect x="138" y="82" width="44" height="14" rx="4" fill="#173B56"/>
+  <!-- Bottle body -->
+  <rect x="106" y="96" width="108" height="172" rx="20" fill="#FFFFFF" stroke="#C5DAE8" stroke-width="2.5"/>
+  <rect x="106" y="136" width="108" height="92" fill="#EEF7FC"/>
+  <rect x="106" y="136" width="108" height="24" fill="#36B879"/>
+  <text x="160" y="152" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">GENTLE CARE</text>
+  <rect x="124" y="176" width="72" height="10" rx="3" fill="#173B56" fill-opacity="0.2"/>
+  <rect x="134" y="194" width="52" height="8" rx="3" fill="#159ED1" fill-opacity="0.25"/>
+</svg>

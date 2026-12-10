@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none">
+  <ellipse cx="180" cy="312" rx="126" ry="15" fill="#D4DCEB" fill-opacity="0.7"/>
+  <!-- First aid + monitor -->
+  <path d="M148 112V96C148 90 153 86 159 86H201C207 86 212 90 212 96V112" stroke="#173B56" stroke-width="7" stroke-linecap="round"/>
+  <rect x="92" y="112" width="176" height="156" rx="16" fill="#FFFFFF" stroke="#C7D7E8" stroke-width="2.5"/>
+  <circle cx="180" cy="178" r="36" fill="#E8F6FC"/>
+  <path d="M171 158H189V169H200V187H189V198H171V187H160V169H171V158Z" fill="#36B879"/>
+  <text x="180" y="242" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#173B56">FAMILY HEALTHCARE</text>
+  <!-- Supplement jar foreground -->
+  <rect x="218" y="196" width="64" height="20" rx="5" fill="#173B56"/>
+  <rect x="206" y="216" width="88" height="90" rx="12" fill="#FFFFFF" stroke="#159ED1" stroke-width="2"/>
+  <rect x="206" y="240" width="88" height="36" fill="#E8F6FC"/>
+</svg>

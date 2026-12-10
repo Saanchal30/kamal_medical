@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" fill="none">
+  <ellipse cx="160" cy="228" rx="104" ry="12" fill="#CBE0EC" fill-opacity="0.7"/>
+  <!-- Blister pack tilted -->
+  <g transform="rotate(-12 130 140)">
+    <rect x="64" y="76" width="110" height="132" rx="10" fill="#FFFFFF" stroke="#C5DCE9" stroke-width="2"/>
+    <rect x="72" y="84" width="94" height="20" rx="4" fill="#159ED1"/>
+    <circle cx="96" cy="126" r="10" fill="#E3F2FA" stroke="#159ED1" stroke-width="1.5"/>
+    <circle cx="142" cy="126" r="10" fill="#E3F2FA" stroke="#159ED1" stroke-width="1.5"/>
+    <circle cx="96" cy="158" r="10" fill="#E3F2FA" stroke="#159ED1" stroke-width="1.5"/>
+    <circle cx="142" cy="158" r="10" fill="#E3F2FA" stroke="#159ED1" stroke-width="1.5"/>
+    <circle cx="96" cy="190" r="10" fill="#E3F2FA" stroke="#159ED1" stroke-width="1.5"/>
+    <circle cx="142" cy="190" r="10" fill="#E3F2FA" stroke="#159ED1" stroke-width="1.5"/>
+  </g>
+  <!-- Vitamin bottle -->
+  <rect x="176" y="66" width="56" height="24" rx="5" fill="#173B56"/>
+  <rect x="158" y="90" width="92" height="130" rx="14" fill="#FFFFFF" stroke="#C5DCE9" stroke-width="2"/>
+  <rect x="158" y="118" width="92" height="70" fill="#E9F6FC"/>
+  <rect x="158" y="118" width="92" height="20" fill="#36B879"/>
+  <text x="204" y="132" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">VITAMINS</text>
+  <circle cx="204" cy="162" r="14" fill="#159ED1"/>
+  <path d="M201 155H207V159H211V165H207V169H201V165H197V159H201V155Z" fill="#FFFFFF"/>
+</svg>
