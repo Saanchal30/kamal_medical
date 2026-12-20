@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Package, ShieldCheck, Tag } from "lucide-react";
+import { Boxes, Package, ShieldCheck, Tag } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
 
 export function AdminPage() {
@@ -23,6 +23,13 @@ export function AdminPage() {
         </p>
       </div>
       <div className="flex flex-wrap gap-3">
+        <Link
+          to="/admin/inventory"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#173B56] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#159ED1]"
+        >
+          <Boxes className="h-4 w-4" />
+          <span>Manage Inventory</span>
+        </Link>
         <Link
           to="/admin/products"
           className="inline-flex items-center gap-2 rounded-lg bg-[#159ED1] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#1189B6]"

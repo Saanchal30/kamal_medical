@@ -5,6 +5,7 @@ import { MainLayout } from "./components/layout/MainLayout";
 import { AuthProvider } from "./context/AuthContext";
 import { AccountPage } from "./pages/AccountPage";
 import { AdminCategoriesPage } from "./pages/AdminCategoriesPage";
+import { AdminInventoryPage } from "./pages/AdminInventoryPage";
 import { AdminPage } from "./pages/AdminPage";
 import { AdminProductsPage } from "./pages/AdminProductsPage";
 import { HomePage } from "./pages/HomePage";
@@ -54,6 +55,14 @@ export function App() {
               element={
                 <AdminRoute>
                   <AdminCategoriesPage />
+                </AdminRoute>
+              }
+            />
+            <Route
+              path="/admin/inventory"
+              element={
+                <AdminRoute>
+                  <AdminInventoryPage />
                 </AdminRoute>
               }
             />

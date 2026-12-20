@@ -71,6 +71,12 @@ export function MainLayout({ children }: MainLayoutProps) {
                 {isAdmin && (
                   <>
                     <Link
+                      to="/admin/inventory"
+                      className="rounded-lg border border-[#DCE8F0] px-3 py-2 text-[#173B56] hover:border-[#159ED1] hover:text-[#159ED1]"
+                    >
+                      Inventory
+                    </Link>
+                    <Link
                       to="/admin/products"
                       className="rounded-lg border border-[#DCE8F0] px-3 py-2 text-[#173B56] hover:border-[#159ED1] hover:text-[#159ED1]"
                     >
