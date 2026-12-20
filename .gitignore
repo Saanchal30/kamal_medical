@@ -1,24 +1,43 @@
 # Dependencies
 /node_modules
+/client/node_modules
+/server/node_modules
+node_modules/
 /.pnp
 .pnp.*
 
-# Next.js
+# Next.js & MERN build outputs
 /.next/
 /out/
+/client/dist/
+/server/dist/
+dist/
 
-# Local SQLite database & uploaded files
+# Local databases & private uploads
 /data/
 /storage/
+/uploads/
 /public/uploads/
+/server/storage/
+/server/uploads/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
 
-# Env files
+# Env files (keep example templates committed)
 .env
-.env*.local
+.env.*
+!.env.example
+!client/.env.example
+!server/.env.example
 
-# Debug
+# Logs, coverage & debug
+logs/
+*.log
 npm-debug.log*
+coverage/
 .DS_Store
 *.tsbuildinfo
 next-env.d.ts
-node_modules

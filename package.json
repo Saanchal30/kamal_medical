@@ -8,7 +8,17 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "db:seed": "node --experimental-strip-types src/lib/db/seed-cli.ts"
+    "db:seed": "node --experimental-strip-types src/lib/db/seed-cli.ts",
+    "mern:install": "npm --prefix server install && npm --prefix client install",
+    "mern:dev": "node scripts/dev-mern.mjs",
+    "mern:dev:server": "npm --prefix server run dev",
+    "mern:dev:client": "npm --prefix client run dev",
+    "mern:typecheck:server": "npm --prefix server run typecheck",
+    "mern:typecheck:client": "npm --prefix client run typecheck",
+    "mern:typecheck": "npm --prefix server run typecheck && npm --prefix client run typecheck",
+    "mern:build:server": "npm --prefix server run build",
+    "mern:build:client": "npm --prefix client run build",
+    "mern:build": "npm --prefix server run build && npm --prefix client run build"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

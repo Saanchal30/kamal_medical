@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-medical-blue: #159ed1;
+  --color-deep-navy: #173b56;
+  --color-pharmacy-green: #36b879;
+  --color-light-bg: #f4f8fa;
+  --color-dark-slate: #263746;
+}
+
+@layer base {
+  body {
+    background-color: #f4f8fa;
+    color: #263746;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #173b56;
+  }
+}
