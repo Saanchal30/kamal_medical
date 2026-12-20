@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { AlertTriangle, CheckCircle2, ShieldCheck } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ShieldCheck, ShoppingCart } from "lucide-react";
 import { ProductCard } from "../components/products/ProductCard";
+import { useCart } from "../hooks/useCart";
 import { formatINR, getDiscountPercent } from "../lib/format";
 import { extractApiErrorMessage } from "../services/api";
 import { fetchProductBySlug } from "../services/products";
@@ -9,7 +10,9 @@ import type { Product } from "../types/catalog";
 
 export function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>();
+  const { addToCart } = useCart();
   const [product, setProduct] = useState<Product | null>(null);
+  const [qty, setQty] = useState(1);
   const [related, setRelated] = useState<Product[]>([]);
   const [selectedImage, setSelectedImage] = useState<string>("");
   const [loading, setLoading] = useState(true);
@@ -190,6 +193,40 @@ export function ProductDetailPage() {
                   : "Stock managed in Inventory (0 available)"}
               </span>
             </div>
+
+            {inStock && (
+              <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-[#E5EEF4] pt-4">
+                <div className="flex items-center rounded-lg border border-[#DCE8F0]">
+                  <button
+                    type="button"
+                    onClick={() => setQty((q) => Math.max(1, q - 1))}
+                    className="px-3 py-2 text-xs font-bold text-[#173B56] hover:bg-[#F4F8FA]"
+                  >
+                    -
+                  </button>
+                  <span className="min-w-[2.5rem] text-center text-xs font-bold text-[#173B56]">
+                    {qty}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setQty((q) => Math.min(product.stock, 100, q + 1))
+                    }
+                    className="px-3 py-2 text-xs font-bold text-[#173B56] hover:bg-[#F4F8FA]"
+                  >
+                    +
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => addToCart(product, qty)}
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#159ED1] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#1189B6]"
+                >
+                  <ShoppingCart className="h-4 w-4" />
+                  <span>Add to Cart</span>
+                </button>
+              </div>
+            )}
           </div>
 
           <p className="text-sm leading-relaxed text-[#263746]">

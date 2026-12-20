@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Cross, LogOut, Shield, User } from "lucide-react";
+import { Cross, LogOut, Shield, ShoppingCart, User } from "lucide-react";
 import { useAuth } from "../../hooks/useAuth";
+import { useCart } from "../../hooks/useCart";
 
 interface MainLayoutProps {
   children: ReactNode;
@@ -9,6 +10,7 @@ interface MainLayoutProps {
 
 export function MainLayout({ children }: MainLayoutProps) {
   const { user, isAuthenticated, isAdmin, isLoading, logout } = useAuth();
+  const { cartCount, toastMessage } = useCart();
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -42,6 +44,19 @@ export function MainLayout({ children }: MainLayoutProps) {
               Shop
             </Link>
 
+            <Link
+              to="/cart"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DCE8F0] px-3 py-2 text-[#173B56] transition-colors hover:border-[#159ED1] hover:text-[#159ED1]"
+            >
+              <ShoppingCart className="h-3.5 w-3.5" />
+              <span>Cart</span>
+              {cartCount > 0 && (
+                <span className="rounded-full bg-[#159ED1] px-1.5 py-0.5 text-[10px] font-bold text-white">
+                  {cartCount}
+                </span>
+              )}
+            </Link>
+
             {!isLoading && !isAuthenticated && (
               <>
                 <Link
@@ -62,6 +77,12 @@ export function MainLayout({ children }: MainLayoutProps) {
             {!isLoading && isAuthenticated && user && (
               <>
                 <Link
+                  to="/orders"
+                  className="rounded-lg px-3 py-2 text-[#173B56] transition-colors hover:bg-[#F4F8FA] hover:text-[#159ED1]"
+                >
+                  My Orders
+                </Link>
+                <Link
                   to="/account"
                   className="inline-flex items-center gap-1.5 rounded-lg border border-[#DCE8F0] bg-[#F4F8FA] px-3 py-2 text-[#173B56] hover:border-[#159ED1]"
                 >
@@ -70,6 +91,12 @@ export function MainLayout({ children }: MainLayoutProps) {
                 </Link>
                 {isAdmin && (
                   <>
+                    <Link
+                      to="/admin/orders"
+                      className="rounded-lg border border-[#DCE8F0] px-3 py-2 text-[#173B56] hover:border-[#159ED1] hover:text-[#159ED1]"
+                    >
+                      Orders
+                    </Link>
                     <Link
                       to="/admin/inventory"
                       className="rounded-lg border border-[#DCE8F0] px-3 py-2 text-[#173B56] hover:border-[#159ED1] hover:text-[#159ED1]"
@@ -87,6 +114,12 @@ export function MainLayout({ children }: MainLayoutProps) {
                       className="rounded-lg border border-[#DCE8F0] px-3 py-2 text-[#173B56] hover:border-[#159ED1] hover:text-[#159ED1]"
                     >
                       Categories
+                    </Link>
+                    <Link
+                      to="/admin/settings"
+                      className="rounded-lg border border-[#DCE8F0] px-3 py-2 text-[#173B56] hover:border-[#159ED1] hover:text-[#159ED1]"
+                    >
+                      Settings
                     </Link>
                     <Link
                       to="/admin"
@@ -110,6 +143,12 @@ export function MainLayout({ children }: MainLayoutProps) {
           </nav>
         </div>
       </header>
+
+      {toastMessage && (
+        <div className="fixed bottom-4 right-4 z-50 rounded-xl bg-[#173B56] px-4 py-2.5 text-xs font-semibold text-white shadow-lg">
+          {toastMessage}
+        </div>
+      )}
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">
         {children}

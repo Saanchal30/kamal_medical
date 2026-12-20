@@ -3,12 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "typecheck": "tsc --noEmit",
-    "db:seed": "node --experimental-strip-types src/lib/db/seed-cli.ts",
     "mern:install": "npm --prefix server install && npm --prefix client install",
     "mern:dev": "node scripts/dev-mern.mjs",
     "mern:dev:server": "npm --prefix server run dev",
@@ -18,25 +12,7 @@
     "mern:typecheck": "npm --prefix server run typecheck && npm --prefix client run typecheck",
     "mern:build:server": "npm --prefix server run build",
     "mern:build:client": "npm --prefix client run build",
-    "mern:build": "npm --prefix server run build && npm --prefix client run build"
-  },
-  "dependencies": {
-    "bcryptjs": "^2.4.3",
-    "lucide-react": "^0.475.0",
-    "next": "^15.3.0",
-    "pg": "^8.14.1",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "zod": "^3.24.2"
-  },
-  "devDependencies": {
-    "@tailwindcss/postcss": "^4.0.9",
-    "@types/bcryptjs": "^2.4.6",
-    "@types/node": "^22.13.5",
-    "@types/pg": "^8.11.11",
-    "@types/react": "^19.0.10",
-    "@types/react-dom": "^19.0.4",
-    "tailwindcss": "^4.0.9",
-    "typescript": "^5.7.3"
+    "mern:build": "npm --prefix server run build && npm --prefix client run build",
+    "mern:test": "npm --prefix server test"
   }
 }

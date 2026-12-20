@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
+import { ShoppingCart } from "lucide-react";
+import { useCart } from "../../hooks/useCart";
 import { formatINR, getDiscountPercent } from "../../lib/format";
 import type { Product } from "../../types/catalog";
 
 export function ProductCard({ product }: { product: Product }) {
+  const { addToCart } = useCart();
   const discount = getDiscountPercent(product.mrp, product.price);
   const inStock = product.stock > 0;
 
@@ -68,12 +71,21 @@ export function ProductCard({ product }: { product: Product }) {
           )}
         </div>
 
-        <div className="mt-auto pt-3">
+        <div className="mt-auto flex gap-2 pt-3">
+          <button
+            type="button"
+            disabled={!inStock}
+            onClick={() => addToCart(product, 1)}
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#159ED1] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1189B6] disabled:cursor-not-allowed disabled:bg-[#DCE8F0] disabled:text-[#5E7688]"
+          >
+            <ShoppingCart className="h-3.5 w-3.5" />
+            <span>{inStock ? "Add" : "Out of Stock"}</span>
+          </button>
           <Link
             to={`/products/${product.slug}`}
-            className="flex w-full items-center justify-center rounded-lg bg-[#EDF6FB] px-3 py-2 text-xs font-semibold text-[#173B56] transition-colors hover:bg-[#159ED1] hover:text-white"
+            className="flex items-center justify-center rounded-lg bg-[#EDF6FB] px-3 py-2 text-xs font-semibold text-[#173B56] transition-colors hover:bg-[#DCE8F0]"
           >
-            View Details
+            Details
           </Link>
         </div>
       </div>

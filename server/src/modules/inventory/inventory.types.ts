@@ -121,4 +121,28 @@ export interface InventoryAlertsResult {
   totalPages: number;
 }
 
+export interface OrderBatchDeductionItem {
+  batchId: string;
+  batchNumber: string;
+  quantity: number;
+}
+
+export interface OrderStockDeductionResult {
+  productId: string;
+  requestedQuantity: number;
+  deductedQuantity: number;
+  allocations: OrderBatchDeductionItem[];
+  transactions: InventoryTransactionDto[];
+  sellableStock: number;
+}
+
+export interface OrderStockRestoreResult {
+  productId: string;
+  orderReference: string;
+  restoredQuantity: number;
+  allocations: OrderBatchDeductionItem[];
+  transactions: InventoryTransactionDto[];
+  sellableStock: number;
+}
+
 

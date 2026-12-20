@@ -113,6 +113,16 @@ inventoryTransactionSchema.pre("validate", function (next) {
 inventoryTransactionSchema.index({ productId: 1, createdAt: -1 });
 inventoryTransactionSchema.index({ batchId: 1, createdAt: -1 });
 inventoryTransactionSchema.index({ transactionType: 1, createdAt: -1 });
+inventoryTransactionSchema.index(
+  { transactionType: 1, referenceId: 1, batchId: 1 },
+  {
+    unique: true,
+    partialFilterExpression: {
+      transactionType: "ORDER_RESTORE",
+      referenceId: { $type: "string" },
+    },
+  }
+);
 
 export const InventoryTransactionModel: Model<InventoryTransactionDocument> =
   (mongoose.models.InventoryTransaction as

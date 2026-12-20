@@ -192,6 +192,48 @@ export const listAlertsQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(100).default(20),
 });
 
+export const orderStockDeductionSchema = z
+  .object({
+    productId: objectIdSchema,
+    quantity: z
+      .number()
+      .int("quantity must be a whole number.")
+      .min(1, "quantity must be at least 1."),
+    orderReference: z
+      .string()
+      .trim()
+      .min(1, "orderReference is required.")
+      .max(120),
+    orderNumber: z.string().trim().min(1).max(60).optional(),
+  })
+  .strict();
+
+export const orderStockRestoreAllocationSchema = z
+  .object({
+    batchId: objectIdSchema,
+    batchNumber: z.string().trim().min(1).max(60).optional(),
+    quantity: z
+      .number()
+      .int("quantity must be a whole number.")
+      .min(1, "quantity must be at least 1."),
+  })
+  .strict();
+
+export const orderStockRestoreSchema = z
+  .object({
+    productId: objectIdSchema,
+    orderReference: z
+      .string()
+      .trim()
+      .min(1, "orderReference is required.")
+      .max(120),
+    reason: z.string().trim().min(3).max(400).optional(),
+    allocations: z
+      .array(orderStockRestoreAllocationSchema)
+      .min(1, "At least one batch allocation is required."),
+  })
+  .strict();
+
 export type CreateProductBatchInput = z.infer<typeof createProductBatchSchema>;
 export type AdjustProductBatchInput = z.infer<typeof adjustProductBatchSchema>;
 export type StockInInput = z.infer<typeof stockInSchema>;
@@ -199,6 +241,8 @@ export type FefoAllocationInput = z.infer<typeof fefoAllocationSchema>;
 export type ListBatchesQuery = z.infer<typeof listBatchesQuerySchema>;
 export type ListTransactionsQuery = z.infer<typeof listTransactionsQuerySchema>;
 export type ListAlertsQuery = z.infer<typeof listAlertsQuerySchema>;
+export type OrderStockDeductionInput = z.infer<typeof orderStockDeductionSchema>;
+export type OrderStockRestoreInput = z.infer<typeof orderStockRestoreSchema>;
 export type CreateInventoryTransactionInput = z.infer<
   typeof createInventoryTransactionSchema
 >;

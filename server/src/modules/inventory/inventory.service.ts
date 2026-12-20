@@ -660,3 +660,8 @@ export async function listInventoryTransactions(query: ListTransactionsQuery) {
     totalPages: total === 0 ? 0 : Math.ceil(total / query.limit),
   };
 }
+
+export {
+  deductFefoStockForOrder,
+  restoreOrderBatchStock,
+} from "./inventory-order.service.js";
